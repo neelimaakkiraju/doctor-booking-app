@@ -1,107 +1,66 @@
-# Doctor Booking App
+# HealthCare — Doctor Appointment Booking
 
-<p><b>Modern Next.js + Tailwind CSS doctor appointment system</b> — fast, secure, and easy to extend.</p>
+A doctor appointment booking demo built with **Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4**.
+Pick a doctor and an open time slot, and the app keeps you from double-booking. All data is stored **in your browser** (`localStorage`) — there is no backend and no real patient data.
 
-<p>
-<img src="https://img.shields.io/badge/Next.js-16.x-black?logo=nextdotjs" />
-<img src="https://img.shields.io/badge/React-19.x-61dafb?logo=react" />
-<img src="https://img.shields.io/badge/TailwindCSS-4.x-38bdf8?logo=tailwindcss" />
-<img src="https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript" />
-<img src="https://img.shields.io/badge/Date--Fns-4.x-6c757d" />
-<img src="https://img.shields.io/badge/Lucide-React-yellow" />
-<img src="https://img.shields.io/badge/Framer--Motion-12.x-ff61f6" />
-<img src="https://img.shields.io/badge/License-MIT-green" />
-</p>
+**Live demo:** https://doctor-booking-app.netlify.app
 
----
+![Appointments](docs/home.png)
+
+| Booking dialog | Dashboard | Mobile |
+| --- | --- | --- |
+| ![Booking dialog](docs/booking.png) | ![Dashboard](docs/dashboard.png) | ![Mobile](docs/mobile.png) |
 
 ## Features
 
-| Feature             | Description                                                         |
-| ------------------- | ------------------------------------------------------------------- |
-| 📅 Monthly Calendar | Visualize and manage appointments with an interactive calendar view |
-| ✏️ Appointment CRUD | Book, edit, and delete appointments in real time                    |
-| 📊 Dashboard        | View patient stats, today’s appointments, and key metrics           |
-| 📁 Medical Records  | Browse and filter patient medical records                           |
-| 💊 Prescriptions    | Track and manage prescriptions for each patient                     |
-| 🔔 Notifications    | Real-time feedback with toast notifications                         |
-| 🛡️ Secure Data      | HIPAA-ready, cloud-encrypted records                                |
-| 🔎 Fast Search      | Quickly find records, appointments, and prescriptions               |
-| 📱 Responsive UI    | Mobile-first, built with Tailwind CSS                               |
-| ⚡ Fast & Modern    | Optimized for performance and developer experience                  |
+- **Monthly calendar** with every date under the correct weekday, month navigation, a *Today* shortcut, and appointment chips on busy days.
+- **Smart booking** — choose a doctor (4 specialties), a date and a 30-minute slot. Slots that are in the past or already taken for that doctor are not offered, and the same rules are validated again on submit.
+- **Edit, delete with Undo** — deleting shows a toast with an *Undo* button; editing an old appointment's details doesn't force you to move it.
+- **Dashboard from real data** — today's schedule, next-7-days chart, upcoming bookings per doctor, open slots today. *Load sample appointments* gives you something to explore.
+- **Records & prescriptions** — searchable, filterable sample-data pages (clearly labelled as sample data).
+- **Accessible** — fully keyboard-operable calendar (arrow keys), native `<dialog>` with focus trap / Esc / focus restore, labelled form fields with inline errors, skip link, `aria-current`/`aria-pressed` states, reduced-motion support.
+- **Responsive** — mobile drawer navigation that is inert while closed and closes on navigation.
+- **Resilient storage** — appointments saved by earlier versions (ISO timestamps, no doctor) are migrated automatically; corrupted storage is ignored instead of crashing; changes sync across browser tabs.
 
----
+> **Note:** this is a demo. It does not provide medical advice, does not handle real patient data, and makes no compliance claims (e.g. HIPAA). Emergency number `108` is India's ambulance line.
 
-## Demo Mode
+## Tech stack
 
-No backend? No problem!
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Dates | date-fns |
+| UI | lucide-react, react-hot-toast |
+| State | `useSyncExternalStore` over `localStorage` (no state library needed) |
+| Tests | Vitest + Testing Library (30 tests) |
 
-This app can be run in demo mode with mock appointment data:
+## Getting started
 
-- Instantly loads sample appointments for testing and development
-- No API keys or backend required
-- No errors, just a smooth experience
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # logic + calendar UI tests
+npm run lint
+npm run typecheck
+npm run build
+```
 
----
+## Project structure
 
-## Tech Stack
+```
+src/
+  app/            routes: / (calendar), /dashboard, /records, /prescriptions
+  components/     Calendar, AppointmentDialog, Sidebar, AppShell, LiveStats, UpcomingAppointments, …
+  hooks/          useAppointments, useHydrated
+  lib/
+    appointments.ts       pure logic: month grid, slots, conflicts, validation, storage parsing
+    appointmentStore.ts   localStorage-backed external store (cross-tab sync)
+```
 
-| Layer         | Technology                   |
-| ------------- | ---------------------------- |
-| Framework     | Next.js 16, React 19         |
-| Styling       | Tailwind CSS 4               |
-| Language      | TypeScript (strict mode)     |
-| State         | React state, local storage   |
-| Date Utils    | date-fns                     |
-| Icons         | Lucide React                 |
-| Animation     | framer-motion                |
-| Notifications | react-hot-toast              |
-| Linting       | ESLint, next/core-web-vitals |
+All scheduling rules live in `src/lib/appointments.ts` as pure functions with unit tests, so the UI stays thin.
 
----
+## Design notes
 
-## Project Structure
-
-doctor-booking-app/
-├── package.json # Project dependencies & scripts
-├── postcss.config.mjs # PostCSS/Tailwind CSS configuration
-├── tsconfig.json # TypeScript configuration
-├── next.config.ts # Next.js configuration
-├── eslint.config.mjs # ESLint configuration
-├── public/ # Static assets (SVGs, etc)
-│ ├── globe.svg
-│ ├── file.svg
-│ ├── next.svg
-│ ├── vercel.svg
-│ └── window.svg
-├── src/
-│ ├── app/
-│ │ ├── dashboard/ # Stats and metrics
-│ │ │ └── page.tsx
-│ │ ├── prescriptions/ # Prescription management
-│ │ │ └── page.tsx
-│ │ ├── records/ # Medical records
-│ │ │ └── page.tsx
-│ │ ├── favicon.ico
-│ │ ├── globals.css # Global styles
-│ │ ├── layout.tsx # App layout
-│ │ └── page.tsx # Home page (calendar)
-│ ├── components/
-│ │ ├── AppShell.tsx # Main app shell
-│ │ ├── Calendar.tsx # Calendar component
-│ │ └── Sidebar.tsx # Navigation sidebar
-
----
-
-## Scripts
-
-| Command       | Description              |
-| ------------- | ------------------------ |
-| npm run dev   | Start development server |
-| npm run build | Build for production     |
-| npm start     | Start production server  |
-| npm run lint  | Run ESLint               |
-
----
-
-Bootstrapped with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/).
+- Dates are stored as local `yyyy-MM-dd` strings, never UTC timestamps, so an appointment can't shift to a different day across time zones.
+- The calendar renders after hydration (it depends on "today"), with a skeleton placeholder, which avoids server/client mismatches on a statically exported page.

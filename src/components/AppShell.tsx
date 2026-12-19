@@ -17,57 +17,54 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:block flex-none shadow-lg">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg"
+      >
+        Skip to content
+      </a>
+
+      <aside className="hidden flex-none shadow-lg lg:block">
         <Sidebar />
       </aside>
 
-      {/* Mobile drawer */}
-      <div
-        className={`fixed inset-0 z-40 lg:hidden ${
-          open ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-      >
+      {/* Mobile drawer. `inert` keeps its links out of the tab order and screen readers while closed. */}
+      <div className={`fixed inset-0 z-40 lg:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`} inert={!open}>
         <div
-          className={`absolute inset-0 bg-black/30 transition-opacity ${
-            open ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 bg-black/30 transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
           onClick={() => setOpen(false)}
+          aria-hidden="true"
         />
         <div
           className={`absolute left-0 top-0 h-full w-72 max-w-[85vw] transform transition-transform duration-200 ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <div className="h-full bg-white shadow-xl border-r border-slate-200">
-            <Sidebar />
+          <div className="h-full border-r border-slate-200 bg-white shadow-xl">
+            <Sidebar onNavigate={() => setOpen(false)} />
           </div>
         </div>
       </div>
 
-      {/* Content area */}
-      <div className="flex-1 flex flex-col">
-        <header className="lg:hidden sticky top-0 z-20 bg-gradient-to-r from-white to-blue-50/80 border-b border-slate-200 px-4 py-3 flex items-center gap-3">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-gradient-to-r from-white to-blue-50/80 px-4 py-3 lg:hidden">
           <button
+            type="button"
             onClick={() => setOpen((v) => !v)}
-            className="p-2 rounded-lg border border-slate-200 bg-white shadow-sm active:scale-95 transition"
-            aria-label="Toggle navigation"
+            className="rounded-lg border border-slate-200 bg-white p-2 shadow-sm transition active:scale-95"
+            aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
           >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <div>
-            <p className="text-xs font-semibold text-blue-700 uppercase tracking-wide">
-              Dashboard
-            </p>
-            <p className="text-sm font-semibold text-slate-800">
-              Doctor Booking
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">HealthCare</p>
+            <p className="text-sm font-semibold text-slate-800">Doctor Booking</p>
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto">
-          <div className="w-full px-4 py-6 sm:px-6 lg:px-10 bg-gradient-to-br from-slate-50 via-white to-blue-50/60">
+        <main id="main" tabIndex={-1} className="flex-1 overflow-y-auto focus:outline-none">
+          <div className="w-full bg-gradient-to-br from-slate-50 via-white to-blue-50/60 px-4 py-6 sm:px-6 lg:px-10">
             <div className="mx-auto w-full max-w-6xl space-y-8">{children}</div>
           </div>
         </main>
@@ -75,4 +72,3 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-

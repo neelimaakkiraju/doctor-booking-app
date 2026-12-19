@@ -1,200 +1,154 @@
+"use client";
+
+import Link from "next/link";
+import { addDays, format } from "date-fns";
+import { CalendarCheck, CalendarRange, Clock3, Stethoscope } from "lucide-react";
+import toast from "react-hot-toast";
+import { useAppointments } from "@/hooks/useAppointments";
+import { useHydrated } from "@/hooks/useHydrated";
+import {
+  DOCTORS,
+  availableSlots,
+  doctorById,
+  formatTime,
+  fromDateKey,
+  isPastSlot,
+  sampleAppointments,
+  toDateKey,
+} from "@/lib/appointments";
+
+function Stat({ label, value, hint, icon: Icon, tone }: { label: string; value: string | number; hint: string; icon: typeof CalendarCheck; tone: string }) {
+  return (
+    <div className="rounded-xl border border-slate-200/70 bg-white p-5 shadow-sm">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium text-slate-500">{label}</p>
+          <p className="mt-1 text-3xl font-bold text-slate-900">{value}</p>
+        </div>
+        <div className={`rounded-lg p-3 ${tone}`}><Icon className="h-6 w-6" aria-hidden="true" /></div>
+      </div>
+      <p className="mt-2 text-sm text-slate-500">{hint}</p>
+    </div>
+  );
+}
+
 export default function Dashboard() {
+  const hydrated = useHydrated();
+  const { appointments, replaceAll } = useAppointments();
+
+  if (!hydrated) {
+    return (
+      <div className="space-y-6">
+        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
+        <div className="h-64 animate-pulse rounded-xl bg-slate-100" role="status" aria-label="Loading dashboard" />
+      </div>
+    );
+  }
+
+  const now = new Date();
+  const todayKey = toDateKey(now);
+  const todays = appointments.filter((a) => a.date === todayKey);
+  const upcoming = appointments.filter((a) => !isPastSlot(a.date, a.time, now));
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(now, i);
+    const key = toDateKey(d);
+    return { key, label: i === 0 ? "Today" : format(d, "EEE d"), count: appointments.filter((a) => a.date === key).length };
+  });
+  const weekTotal = days.reduce((s, d) => s + d.count, 0);
+  const maxDay = Math.max(1, ...days.map((d) => d.count));
+  const openToday = DOCTORS.reduce((s, d) => s + availableSlots({ appointments, date: todayKey, doctorId: d.id, now }).length, 0);
+  const byDoctor = DOCTORS.map((d) => ({ ...d, count: upcoming.filter((a) => a.doctorId === d.id).length }));
+  const unassigned = upcoming.filter((a) => !doctorById(a.doctorId)).length;
+
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {/* Total Patients */}
-        <div className="bg-white rounded-xl p-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-500">
-                Total Patients
-              </p>
-              <p className="text-2xl font-bold text-gray-800 mt-1">1,234</p>
-            </div>
-            <div className="bg-blue-50 p-3 rounded-lg">
-              <svg
-                className="w-6 h-6 text-blue-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                />
-              </svg>
-            </div>
-          </div>
-          <p className="text-sm text-green-600 mt-2">+12% from last month</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Overview</p>
+          <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
+          <p className="text-sm text-slate-500">Live numbers from the appointments saved in this browser.</p>
         </div>
-
-        {/* Today's Appointments */}
-        <div className="bg-white rounded-xl p-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-500">
-                Today&apos;s Appointments
-              </p>
-              <p className="text-2xl font-bold text-gray-800 mt-1">24</p>
-            </div>
-            <div className="bg-green-50 p-3 rounded-lg">
-              <svg
-                className="w-6 h-6 text-green-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-            </div>
-          </div>
-          <p className="text-sm text-green-600 mt-2">+2 from yesterday</p>
-        </div>
-
-        {/* Available Doctors */}
-        <div className="bg-white rounded-xl p-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-500">
-                Available Doctors
-              </p>
-              <p className="text-2xl font-bold text-gray-800 mt-1">12</p>
-            </div>
-            <div className="bg-purple-50 p-3 rounded-lg">
-              <svg
-                className="w-6 h-6 text-purple-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                />
-              </svg>
-            </div>
-          </div>
-          <p className="text-sm text-green-600 mt-2">All doctors available</p>
-        </div>
-
-        {/* Emergency Cases */}
-        <div className="bg-white rounded-xl p-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-500">
-                Emergency Cases
-              </p>
-              <p className="text-2xl font-bold text-gray-800 mt-1">3</p>
-            </div>
-            <div className="bg-red-50 p-3 rounded-lg">
-              <svg
-                className="w-6 h-6 text-red-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M13 10V3L4 14h7v7l9-11h-7z"
-                />
-              </svg>
-            </div>
-          </div>
-          <p className="text-sm text-red-600 mt-2">2 critical cases</p>
-        </div>
+        <Link href="/#book" className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-700">
+          Book appointment
+        </Link>
       </div>
 
-      {/* Recent Activity */}
-      <div className="bg-white rounded-xl p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-800 mb-4">
-          Recent Activity
-        </h2>
-        <div className="space-y-4">
-          <div className="flex items-center space-x-4">
-            <div className="bg-blue-50 p-2 rounded-lg">
-              <svg
-                className="w-5 h-5 text-blue-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-800">
-                New appointment scheduled
-              </p>
-              <p className="text-xs text-gray-500">Dr. Smith - 10:00 AM</p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <div className="bg-green-50 p-2 rounded-lg">
-              <svg
-                className="w-5 h-5 text-green-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-800">
-                Patient discharged
-              </p>
-              <p className="text-xs text-gray-500">Room 204 - John Doe</p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <div className="bg-yellow-50 p-2 rounded-lg">
-              <svg
-                className="w-5 h-5 text-yellow-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-gray-800">
-                Lab results pending
-              </p>
-              <p className="text-xs text-gray-500">3 tests awaiting results</p>
-            </div>
+      {appointments.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+          <p className="text-lg font-semibold text-slate-900">No appointments yet</p>
+          <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">Book one from the calendar, or load a few samples to see how the dashboard looks.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Link href="/#book" className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Open calendar</Link>
+            <button
+              type="button"
+              onClick={() => { replaceAll(sampleAppointments(new Date())); toast.success("Added sample appointments"); }}
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Load sample appointments
+            </button>
           </div>
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Stat label="Today" value={todays.length} hint={todays.length === 1 ? "appointment" : "appointments"} icon={CalendarCheck} tone="bg-emerald-50 text-emerald-600" />
+            <Stat label="Next 7 days" value={weekTotal} hint="including today" icon={CalendarRange} tone="bg-blue-50 text-blue-600" />
+            <Stat label="Upcoming" value={upcoming.length} hint="all future bookings" icon={Stethoscope} tone="bg-purple-50 text-purple-600" />
+            <Stat label="Open slots today" value={openToday} hint={`across ${DOCTORS.length} doctors`} icon={Clock3} tone="bg-amber-50 text-amber-600" />
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            <section aria-labelledby="schedule" className="rounded-xl border border-slate-200/70 bg-white p-6 shadow-sm lg:col-span-2">
+              <h2 id="schedule" className="mb-4 text-lg font-semibold text-slate-900">Today&apos;s schedule</h2>
+              {todays.length === 0 ? (
+                <p className="text-sm text-slate-500">Nothing booked for today.</p>
+              ) : (
+                <ul className="divide-y divide-slate-100">
+                  {todays.map((a) => (
+                    <li key={a.id} className="flex items-center gap-4 py-3">
+                      <p className="w-20 text-sm font-semibold text-blue-700">{formatTime(a.time)}</p>
+                      <div>
+                        <p className="text-sm font-semibold text-slate-900">{a.patientName}</p>
+                        <p className="text-xs text-slate-500">{doctorById(a.doctorId)?.name ?? "Unassigned"}{a.reason ? ` · ${a.reason}` : ""}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section aria-labelledby="by-doctor" className="rounded-xl border border-slate-200/70 bg-white p-6 shadow-sm">
+              <h2 id="by-doctor" className="mb-4 text-lg font-semibold text-slate-900">Upcoming by doctor</h2>
+              <ul className="space-y-3">
+                {byDoctor.map((d) => (
+                  <li key={d.id} className="flex items-center justify-between text-sm">
+                    <span><span className="font-medium text-slate-800">{d.name}</span> <span className="text-slate-500">· {d.specialty}</span></span>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold text-slate-700">{d.count}</span>
+                  </li>
+                ))}
+                {unassigned > 0 && (
+                  <li className="flex items-center justify-between text-sm text-slate-500"><span>Unassigned</span><span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold">{unassigned}</span></li>
+                )}
+              </ul>
+            </section>
+          </div>
+
+          <section aria-labelledby="week" className="rounded-xl border border-slate-200/70 bg-white p-6 shadow-sm">
+            <h2 id="week" className="mb-4 text-lg font-semibold text-slate-900">The next 7 days</h2>
+            <ul className="space-y-2">
+              {days.map((d) => (
+                <li key={d.key} className="flex items-center gap-3 text-sm">
+                  <span className="w-14 text-slate-600">{d.label}</span>
+                  <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-full rounded-full bg-blue-500" style={{ width: `${(d.count / maxDay) * 100}%` }} />
+                  </div>
+                  <span className="w-6 text-right font-semibold text-slate-800">{d.count}<span className="sr-only"> appointments on {format(fromDateKey(d.key), "EEEE")}</span></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
     </div>
   );
 }

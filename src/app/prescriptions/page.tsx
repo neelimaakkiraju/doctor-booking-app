@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle, Clock3, Pill, Search } from "lucide-react";
+import { Pill, Search } from "lucide-react";
+import SampleDataNotice from "@/components/SampleDataNotice";
 
 type RxStatus = "Active" | "Pending" | "Completed";
 
@@ -92,26 +93,21 @@ export default function Prescriptions() {
             Track active scripts, pending approvals, and historical records.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
-            <CheckCircle className="w-4 h-4" /> Verified doctors
-          </span>
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
-            <Clock3 className="w-4 h-4" /> Auto reminders
-          </span>
-        </div>
       </div>
+
+      <SampleDataNotice what="Prescriptions and patients" />
 
       {/* Filters */}
       <div className="bg-white/90 backdrop-blur-xl border border-slate-200/70 rounded-2xl p-5 shadow-sm space-y-4">
         <div className="grid gap-4 sm:grid-cols-3 sm:items-center">
           <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500/30 sm:col-span-2">
-            <Search className="w-4 h-4 text-slate-400" />
+            <Search className="w-4 h-4 text-slate-400" aria-hidden="true" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by patient or medication"
+              aria-label="Search prescriptions by patient or medication"
               className="w-full text-sm outline-none"
             />
           </label>
@@ -119,6 +115,8 @@ export default function Prescriptions() {
             {(["All", "Active", "Pending", "Completed"] as const).map((item) => (
               <button
                 key={item}
+                type="button"
+                aria-pressed={status === item}
                 onClick={() => setStatus(item as RxStatus | "All")}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
                   status === item
@@ -131,7 +129,7 @@ export default function Prescriptions() {
             ))}
           </div>
         </div>
-        <div className="text-xs text-slate-500">{filtered.length} record(s)</div>
+        <div role="status" className="text-xs text-slate-500">{filtered.length} prescription{filtered.length === 1 ? "" : "s"}</div>
       </div>
 
       {/* Prescription Cards */}
@@ -171,7 +169,7 @@ export default function Prescriptions() {
                   className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
                 >
                   <div className="flex items-center gap-2 text-sm font-medium text-slate-800">
-                    <Pill className="w-4 h-4 text-blue-500" />
+                    <Pill className="w-4 h-4 text-blue-500" aria-hidden="true" />
                     {med.name}
                   </div>
                   <div className="text-sm text-slate-500">{med.dosage}</div>
@@ -202,22 +200,22 @@ export default function Prescriptions() {
           <table className="min-w-full divide-y divide-slate-200">
             <thead className="bg-slate-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Patient
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Medication
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Dosage
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Prescribed By
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Date
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Status
                 </th>
               </tr>

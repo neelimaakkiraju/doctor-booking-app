@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Filter, Search } from "lucide-react";
+import SampleDataNotice from "@/components/SampleDataNotice";
 
 type RecordStatus = "Active" | "Pending" | "Inactive";
 
@@ -101,32 +102,28 @@ export default function MedicalRecords() {
             Search, filter, and review recent visits at a glance.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
-            24h updates
-          </div>
-          <div className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
-            Export coming soon
-          </div>
-        </div>
       </div>
+
+      <SampleDataNotice what="Patients and records" />
 
       {/* Search and Filter */}
       <div className="bg-white/90 backdrop-blur-xl border border-slate-200/70 rounded-2xl p-5 shadow-sm space-y-4">
         <div className="grid gap-4 md:grid-cols-3">
           <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500/30">
-            <Search className="w-4 h-4 text-slate-400" />
+            <Search className="w-4 h-4 text-slate-400" aria-hidden="true" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by patient or ID"
+              aria-label="Search records by patient or ID"
               className="w-full text-sm outline-none"
             />
           </label>
           <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500/30">
-            <Filter className="w-4 h-4 text-slate-400" />
+            <Filter className="w-4 h-4 text-slate-400" aria-hidden="true" />
             <select
+              aria-label="Filter by department"
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
               className="w-full text-sm outline-none bg-transparent"
@@ -141,6 +138,8 @@ export default function MedicalRecords() {
             {(["All", "Active", "Pending", "Inactive"] as const).map((item) => (
               <button
                 key={item}
+                type="button"
+                aria-pressed={status === item}
                 onClick={() => setStatus(item as RecordStatus | "All")}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
                   status === item
@@ -154,7 +153,7 @@ export default function MedicalRecords() {
           </div>
         </div>
         <div className="flex items-center justify-between text-xs text-slate-500">
-          <span>{filtered.length} record(s) found</span>
+          <span role="status">{filtered.length} record{filtered.length === 1 ? "" : "s"} found</span>
           <span className="hidden sm:inline">Sorted by last visit</span>
         </div>
       </div>
@@ -163,25 +162,23 @@ export default function MedicalRecords() {
       <div className="bg-white/90 backdrop-blur-xl border border-slate-200/70 rounded-2xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-slate-200">
+            <caption className="sr-only">Medical records (sample data), most recent visit first</caption>
             <thead className="bg-slate-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Patient
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   ID
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Department
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Last Visit
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
                   Status
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                  Actions
                 </th>
               </tr>
             </thead>
@@ -229,14 +226,6 @@ export default function MedicalRecords() {
                     >
                       {record.status}
                     </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-3">
-                    <button className="text-blue-600 hover:text-blue-800">
-                      View
-                    </button>
-                    <button className="text-slate-500 hover:text-slate-700">
-                      Share
-                    </button>
                   </td>
                 </tr>
               ))}
