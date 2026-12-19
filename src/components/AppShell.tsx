@@ -16,7 +16,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen bg-[#f5f9fa] text-slate-900">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg"
@@ -24,7 +24,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
 
-      <aside className="hidden flex-none shadow-lg lg:block">
+      <aside className="sticky top-0 hidden h-screen flex-none border-r border-slate-200/70 lg:block">
         <Sidebar />
       </aside>
 
@@ -47,7 +47,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-gradient-to-r from-white to-blue-50/80 px-4 py-3 lg:hidden">
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur-xl lg:hidden">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -58,13 +58,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">HealthCare</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">HealthCare</p>
             <p className="text-sm font-semibold text-slate-800">Doctor Booking</p>
           </div>
         </header>
 
         <main id="main" tabIndex={-1} className="flex-1 overflow-y-auto focus:outline-none">
-          <div className="w-full bg-gradient-to-br from-slate-50 via-white to-blue-50/60 px-4 py-6 sm:px-6 lg:px-10">
+          <div className="relative isolate w-full overflow-hidden px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96 animate-drift rounded-full bg-brand-100/70 blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute left-1/4 top-[28rem] -z-10 h-80 w-80 animate-drift rounded-full bg-accent-100/60 blur-3xl [animation-delay:-8s]" />
             <div className="mx-auto w-full max-w-6xl space-y-8">{children}</div>
           </div>
         </main>

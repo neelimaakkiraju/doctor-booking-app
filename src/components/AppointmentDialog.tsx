@@ -22,7 +22,7 @@ type Props = {
 };
 
 const fieldClass =
-  "mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 aria-[invalid=true]:border-red-500";
+  "mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 aria-[invalid=true]:border-red-500";
 
 export default function AppointmentDialog({ mode, initial, appointments, onClose, onSave }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -105,7 +105,7 @@ export default function AppointmentDialog({ mode, initial, appointments, onClose
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose(); // click on the backdrop
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-slate-200 bg-white p-0 shadow-2xl backdrop:bg-slate-900/40 backdrop:backdrop-blur-sm"
     >
       <form onSubmit={submit} noValidate>
         <div className="flex items-center justify-between rounded-t-2xl bg-slate-900 px-6 py-4">
@@ -223,7 +223,7 @@ export default function AppointmentDialog({ mode, initial, appointments, onClose
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-700"
+              className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-brand-700"
             >
               {mode === "create" ? "Book appointment" : "Save changes"}
             </button>

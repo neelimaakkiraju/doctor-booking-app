@@ -119,7 +119,7 @@ function CalendarView() {
           Appointment deleted
           <button
             type="button"
-            className="font-semibold text-blue-300 hover:text-blue-200"
+            className="font-semibold text-brand-300 hover:text-brand-200"
             onClick={() => {
               add(a);
               toast.dismiss(t.id);
@@ -135,8 +135,8 @@ function CalendarView() {
 
   return (
     <div className="space-y-6">
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3">
+      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
+        <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-brand-600 to-brand-700 px-4 py-3">
           <h3 className="text-xl font-semibold tracking-tight text-white" aria-live="polite">
             {format(viewMonth, "MMMM yyyy")}
           </h3>
@@ -201,7 +201,7 @@ function CalendarView() {
                   onClick={() => select(day)}
                   className={`relative flex aspect-square min-h-11 flex-col items-center rounded-lg p-1 text-left transition sm:items-stretch sm:p-1.5 ${
                     isSelected
-                      ? "bg-blue-50 ring-2 ring-blue-500"
+                      ? "bg-brand-50 ring-2 ring-brand-500"
                       : isToday
                         ? "bg-emerald-50 ring-2 ring-emerald-500"
                         : "bg-white hover:bg-slate-50 hover:ring-1 hover:ring-slate-200"
@@ -214,12 +214,12 @@ function CalendarView() {
                     <>
                       <span className="mt-auto flex gap-0.5 sm:hidden" aria-hidden="true">
                         {items.slice(0, 3).map((a) => (
-                          <span key={a.id} className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                          <span key={a.id} className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                         ))}
                       </span>
                       <span className="mt-0.5 hidden flex-1 space-y-0.5 overflow-hidden sm:block" aria-hidden="true">
                         {items.slice(0, 2).map((a) => (
-                          <span key={a.id} className="block truncate rounded bg-blue-50 px-1 py-0.5 text-[10px] text-blue-700">
+                          <span key={a.id} className="block truncate rounded bg-brand-50 px-1 py-0.5 text-[10px] text-brand-700">
                             {formatTime(a.time)}
                           </span>
                         ))}
@@ -238,7 +238,7 @@ function CalendarView() {
         </div>
       </div>
 
-      <section aria-labelledby="day-heading" className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <section aria-labelledby="day-heading" className="rounded-3xl border border-slate-200 bg-white p-4 shadow-soft sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 id="day-heading" className="text-lg font-semibold text-slate-900">
@@ -255,7 +255,7 @@ function CalendarView() {
             onClick={openCreate}
             disabled={selectedIsPast}
             title={selectedIsPast ? "Appointments can't be booked in the past" : undefined}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-300"
           >
             <CalendarPlus className="h-4 w-4" aria-hidden="true" />
             Book appointment
@@ -269,7 +269,7 @@ function CalendarView() {
               return (
                 <li key={a.id} className="flex items-start justify-between gap-3 py-3">
                   <div className="flex gap-4">
-                    <p className="w-20 shrink-0 text-sm font-semibold text-blue-700">{formatTime(a.time)}</p>
+                    <p className="w-20 shrink-0 text-sm font-semibold text-brand-700">{formatTime(a.time)}</p>
                     <div className="min-w-0">
                       <p className="font-semibold text-slate-900">{a.patientName}</p>
                       <p className="text-sm text-slate-600">
@@ -295,7 +295,7 @@ function CalendarView() {
                         })
                       }
                       aria-label={`Edit appointment for ${a.patientName} at ${formatTime(a.time)}`}
-                      className="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                      className="rounded-lg p-2 text-brand-600 hover:bg-brand-50"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>

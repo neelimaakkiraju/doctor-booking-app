@@ -92,10 +92,10 @@ export default function MedicalRecords() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-blue-700 uppercase tracking-wide">
+          <p className="text-sm font-semibold text-brand-700 uppercase tracking-wide">
             Records
           </p>
-          <h1 className="text-3xl font-bold text-slate-900">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
             Medical records
           </h1>
           <p className="text-sm text-slate-500">
@@ -109,7 +109,7 @@ export default function MedicalRecords() {
       {/* Search and Filter */}
       <div className="bg-white/90 backdrop-blur-xl border border-slate-200/70 rounded-2xl p-5 shadow-sm space-y-4">
         <div className="grid gap-4 md:grid-cols-3">
-          <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500/30">
+          <label className="flex items-center gap-3 rounded-3xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-brand-500/30">
             <Search className="w-4 h-4 text-slate-400" aria-hidden="true" />
             <input
               type="text"
@@ -120,7 +120,7 @@ export default function MedicalRecords() {
               className="w-full text-sm outline-none"
             />
           </label>
-          <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500/30">
+          <label className="flex items-center gap-3 rounded-3xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-brand-500/30">
             <Filter className="w-4 h-4 text-slate-400" aria-hidden="true" />
             <select
               aria-label="Filter by department"
@@ -143,7 +143,7 @@ export default function MedicalRecords() {
                 onClick={() => setStatus(item as RecordStatus | "All")}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
                   status === item
-                    ? "bg-blue-600 text-white shadow-sm"
+                    ? "bg-brand-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
@@ -188,8 +188,8 @@ export default function MedicalRecords() {
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
                       <div className="flex-shrink-0 h-10 w-10">
-                        <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center border border-blue-100">
-                          <span className="text-blue-600 font-semibold">
+                        <div className="h-10 w-10 rounded-full bg-brand-50 flex items-center justify-center border border-brand-100">
+                          <span className="text-brand-600 font-semibold">
                             {record.name
                               .split(" ")
                               .map((n) => n[0])

@@ -85,10 +85,10 @@ export default function Prescriptions() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-blue-700 uppercase tracking-wide">
+          <p className="text-sm font-semibold text-brand-700 uppercase tracking-wide">
             Prescriptions
           </p>
-          <h1 className="text-3xl font-bold text-slate-900">Medication hub</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Medication hub</h1>
           <p className="text-sm text-slate-500">
             Track active scripts, pending approvals, and historical records.
           </p>
@@ -100,7 +100,7 @@ export default function Prescriptions() {
       {/* Filters */}
       <div className="bg-white/90 backdrop-blur-xl border border-slate-200/70 rounded-2xl p-5 shadow-sm space-y-4">
         <div className="grid gap-4 sm:grid-cols-3 sm:items-center">
-          <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500/30 sm:col-span-2">
+          <label className="flex items-center gap-3 rounded-3xl border border-slate-200 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-brand-500/30 sm:col-span-2">
             <Search className="w-4 h-4 text-slate-400" aria-hidden="true" />
             <input
               type="text"
@@ -120,7 +120,7 @@ export default function Prescriptions() {
                 onClick={() => setStatus(item as RxStatus | "All")}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
                   status === item
-                    ? "bg-blue-600 text-white shadow-sm"
+                    ? "bg-brand-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
@@ -141,8 +141,8 @@ export default function Prescriptions() {
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-3">
-                <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center border border-blue-100">
-                  <span className="text-blue-600 font-semibold">
+                <div className="h-10 w-10 rounded-full bg-brand-50 flex items-center justify-center border border-brand-100">
+                  <span className="text-brand-600 font-semibold">
                     {rx.patient
                       .split(" ")
                       .map((n) => n[0])
@@ -169,7 +169,7 @@ export default function Prescriptions() {
                   className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
                 >
                   <div className="flex items-center gap-2 text-sm font-medium text-slate-800">
-                    <Pill className="w-4 h-4 text-blue-500" aria-hidden="true" />
+                    <Pill className="w-4 h-4 text-brand-500" aria-hidden="true" />
                     {med.name}
                   </div>
                   <div className="text-sm text-slate-500">{med.dosage}</div>

@@ -18,7 +18,7 @@ export default function UpcomingAppointments() {
   };
 
   return (
-    <section aria-labelledby="upcoming" className="space-y-3 rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-sm">
+    <section aria-labelledby="upcoming" className="space-y-3 rounded-3xl border border-slate-200/70 bg-white/90 p-5 shadow-soft">
       <h3 id="upcoming" className="text-lg font-semibold text-slate-900">Upcoming</h3>
       {!hydrated ? (
         <div className="h-24 animate-pulse rounded-lg bg-slate-100" aria-hidden="true" />
@@ -29,7 +29,7 @@ export default function UpcomingAppointments() {
             <button
               type="button"
               onClick={loadSamples}
-              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+              className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-100"
             >
               Load sample appointments
             </button>
@@ -38,11 +38,16 @@ export default function UpcomingAppointments() {
       ) : (
         <ul className="divide-y divide-slate-100">
           {upcoming.map((a) => (
-            <li key={a.id} className="py-2.5">
-              <p className="text-sm font-semibold text-slate-900">{a.patientName}</p>
+            <li key={a.id} className="flex items-center gap-3 py-2.5">
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-gradient-to-br from-brand-100 to-accent-100 text-xs font-bold text-brand-700" aria-hidden="true">
+                {a.patientName.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
+              </span>
+              <span className="min-w-0">
+              <p className="truncate text-sm font-semibold text-slate-900">{a.patientName}</p>
               <p className="text-xs text-slate-500">
                 {format(fromDateKey(a.date), "EEE, MMM d")} · {formatTime(a.time)} · {doctorById(a.doctorId)?.name ?? "Unassigned"}
               </p>
+              </span>
             </li>
           ))}
         </ul>

@@ -2,6 +2,51 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+}
+
+@theme {
+  /* Soft aqua brand with a periwinkle accent */
+  --color-brand-50: #effafb;
+  --color-brand-100: #d7f2f4;
+  --color-brand-200: #afe4e8;
+  --color-brand-300: #7fd1d7;
+  --color-brand-400: #4dbac3;
+  --color-brand-500: #2aa3ae;
+  --color-brand-600: #1f8a95;
+  --color-brand-700: #1a6f78;
+  --color-brand-800: #195a62;
+  --color-brand-900: #174a51;
+  --color-accent-50: #f2f5fe;
+  --color-accent-100: #e2e9fc;
+  --color-accent-200: #c8d5f9;
+  --color-accent-300: #a1b8f3;
+  --color-accent-400: #7a97ea;
+  --color-accent-500: #5d7bde;
+  --color-accent-600: #4b62cf;
+  --color-accent-700: #3f50b3;
+  --shadow-soft: 0 1px 2px rgb(15 30 36 / 0.04), 0 10px 30px -14px rgb(15 30 36 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(15 30 36 / 0.04), 0 22px 40px -18px rgb(31 138 149 / 0.4);
+  --animate-fade-up: fade-up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-pulse-line: pulse-line 3.2s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  to { transform: translate(40px, 30px) scale(1.12); }
+}
+@keyframes pulse-line {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+h1, h2, h3 {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 html {
@@ -11,12 +56,12 @@ html {
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: #f5f9fa;
+  color: #0f1e24;
 }
 
 :focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #2aa3ae;
   outline-offset: 2px;
 }
 
